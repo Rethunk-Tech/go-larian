@@ -2,11 +2,6 @@
 
 Package `larian` reads Larian Studios' mod formats (LSPK paks, `meta.lsx`, `modsettings.lsx`) for Baldur's Gate 3 and imports no consumer package. It holds format knowledge only; install policy, ordering decisions and filesystem layout belong to callers.
 
-## Gate
-
-`gate` is the command. Each override in `.gate.toml` is there because a runner
-cannot resolve that check from PATH.
-
 ## Shape
 
 - A package is hostile input: every offset, size and count is checked against the file size and the `Max*` limits before it sizes an allocation or a read. Limits bound memory, not the format.
