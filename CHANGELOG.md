@@ -6,6 +6,12 @@ Notable changes to `go-larian`. The format follows
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-14
+
+### Changed
+
+- Go module dependencies, CI pins and the gate version updated; no API changes.
+
 ## [0.1.3] - 2026-11-21
 
 ### Fixed
