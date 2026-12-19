@@ -179,7 +179,7 @@ func Open(r io.ReaderAt, size int64) (*Pak, error) {
 	p := &Pak{Version: version, r: r, size: uint64(size)}
 
 	table := make([]byte, listSize)
-	if _, err := r.ReadAt(table, int64(listOff)); err != nil { //nolint:gosec // listOff <= size, an int64
+	if _, err := r.ReadAt(table, int64(listOff)); err != nil {
 		return nil, fmt.Errorf("%w: file list: %w", ErrInvalid, err)
 	}
 
@@ -344,7 +344,7 @@ func (p *Pak) readEntry(e *Entry) ([]byte, error) {
 		return nil, fmt.Errorf("%w: %q is %d bytes", ErrInvalid, e.Path, e.Size)
 	}
 
-	disk := io.NewSectionReader(p.r, int64(e.offset), int64(e.diskSize)) //nolint:gosec // bounds-checked against the package size in parseEntry
+	disk := io.NewSectionReader(p.r, int64(e.offset), int64(e.diskSize))
 
 	switch e.Compression {
 	case CompressionNone:
@@ -379,7 +379,7 @@ func (p *Pak) readEntry(e *Entry) ([]byte, error) {
 		dst := make([]byte, e.Size)
 
 		n, err := lz4.UncompressBlock(src, dst)
-		if err != nil || uint64(n) != e.Size { //nolint:gosec // n >= 0
+		if err != nil || uint64(n) != e.Size {
 			return nil, fmt.Errorf("%w: %q does not decompress to %d bytes", ErrInvalid, e.Path, e.Size)
 		}
 
