@@ -49,11 +49,11 @@ func BuildPak(tb testing.TB, version int, files map[string][]byte, c larian.Comp
 
 		off := uint64(len(body))
 		if version == 18 {
-			binary.LittleEndian.PutUint32(e[256:], uint32(off))     //nolint:gosec // low 32 bits by format
-			binary.LittleEndian.PutUint16(e[260:], uint16(off>>32)) //nolint:gosec // bits 32..47 by format
+			binary.LittleEndian.PutUint32(e[256:], uint32(off))
+			binary.LittleEndian.PutUint16(e[260:], uint16(off>>32))
 			e[263] = byte(c)
-			binary.LittleEndian.PutUint32(e[264:], uint32(len(disk))) //nolint:gosec // test sizes are small
-			binary.LittleEndian.PutUint32(e[268:], uint32(len(data))) //nolint:gosec // test sizes are small
+			binary.LittleEndian.PutUint32(e[264:], uint32(len(disk)))
+			binary.LittleEndian.PutUint32(e[268:], uint32(len(data)))
 		} else {
 			binary.LittleEndian.PutUint64(e[256:], off)
 			binary.LittleEndian.PutUint64(e[264:], uint64(len(disk)))
@@ -70,15 +70,15 @@ func BuildPak(tb testing.TB, version int, files map[string][]byte, c larian.Comp
 
 	var head [8]byte
 
-	binary.LittleEndian.PutUint32(head[:], uint32(len(names))) //nolint:gosec // test sizes are small
-	binary.LittleEndian.PutUint32(head[4:], uint32(len(comp))) //nolint:gosec // test sizes are small
+	binary.LittleEndian.PutUint32(head[:], uint32(len(names)))
+	binary.LittleEndian.PutUint32(head[4:], uint32(len(comp)))
 	body = append(body, head[:]...)
 	body = append(body, comp...)
 
 	copy(body, "LSPK")
-	binary.LittleEndian.PutUint32(body[4:], uint32(version)) //nolint:gosec // 15, 16 or 18
+	binary.LittleEndian.PutUint32(body[4:], uint32(version))
 	binary.LittleEndian.PutUint64(body[8:], uint64(listOff))
-	binary.LittleEndian.PutUint32(body[16:], uint32(len(body)-listOff)) //nolint:gosec // test sizes are small
+	binary.LittleEndian.PutUint32(body[16:], uint32(len(body)-listOff))
 
 	return body
 }
