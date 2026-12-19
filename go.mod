@@ -10,7 +10,7 @@ tool (
 	golang.org/x/vuln/cmd/govulncheck
 )
 
-require github.com/pierrec/lz4/v4 v4.1.35
+require github.com/pierrec/lz4/v4 v4.2.0
 
 require (
 	4d63.com/gocheckcompilerdirectives v1.4.0 // indirect
